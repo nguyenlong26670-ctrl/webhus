@@ -810,7 +810,7 @@ dialog::backdrop {
 .callout,
 .warning,
 .sim,
-.diagram {
+.model {
   padding: 17px 20px;
   margin: 20px 0;
   border-radius: 13px;
@@ -975,12 +975,6 @@ legend {
 }
 .array .middle small {
   color: white;
-}
-.diagram {
-  font-family: monospace;
-  text-align: center;
-  white-space: pre-wrap;
-  font-weight: 600;
 }
 .scroll {
   overflow: auto;
@@ -1473,4 +1467,137 @@ input[type='range'] {
 }
 .topic {
   scroll-margin-top: 20px;
+}
+
+.model {
+  margin: 18px 0;
+  padding: 18px;
+  background: #f4f8fc;
+  color: var(--ink);
+  border-radius: 16px;
+}
+.model p {
+  font-size: 14px;
+}
+.schema {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 12% minmax(0, 1fr);
+  align-items: center;
+}
+.entity {
+  display: grid;
+  border: 1px solid #d6dfe8;
+  border-radius: 12px;
+  overflow: hidden;
+  text-align: left;
+  background: white;
+  font: 14px/1.5 monospace;
+}
+.entity > * {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 9px 12px;
+}
+.entity > * + * {
+  border-top: 1px solid #e6edf2;
+}
+.entity b {
+  background: #273e59;
+  color: white;
+}
+.entity button:hover {
+  background: #e8faf2;
+}
+.entity .active,
+.entity button[aria-pressed='true'],
+.policies button[aria-pressed='true'] {
+  color: var(--deep);
+  background: #d5f3e9;
+  box-shadow: inset 3px 0 var(--brand);
+}
+.edge,
+.flow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  color: #446889;
+  gap: 5px;
+  padding: 6px;
+}
+.edge i {
+  flex: 1;
+  border-top: 1.5px solid #7793ac;
+}
+.matched {
+  margin-top: 14px;
+  color: var(--deep);
+  font-weight: 600;
+  text-align: center;
+  font-size: 14px;
+}
+.entity.middle {
+  max-width: 280px;
+  margin: auto;
+}
+.policies {
+  display: flex;
+  gap: 12px;
+  margin: 0 auto 15px;
+  justify-content: center;
+}
+.policies button {
+  background: white;
+  border-radius: 10px;
+  padding: 10px;
+  width: 42%;
+  border: 1px solid #d6dfe8;
+}
+.intervals {
+  position: relative;
+}
+.intervals:after {
+  content: '';
+  background: #393f50;
+  width: 1px;
+  position: absolute;
+  inset: 0 50%;
+  pointer-events: none;
+}
+.intervals button {
+  display: block;
+  width: 100%;
+  padding: 8px 0;
+}
+.intervals button:hover,
+.intervals button[aria-pressed='true'] {
+  background: #e7f2ff;
+}
+.intervals i {
+  display: block;
+  position: relative;
+  height: 4px;
+  border-radius: 4px;
+  background: var(--brand);
+}
+.intervals .miss {
+  background: #de5c34;
+}
+@media (max-width: 600px) {
+  .model {
+    padding: 11px;
+  }
+  .entity {
+    font-size: 11px;
+  }
+  .entity > * {
+    padding: 8px 5px;
+    overflow-wrap: anywhere;
+  }
+  .edge {
+    padding: 2px;
+    gap: 1px;
+    font-size: 10px;
+  }
 }

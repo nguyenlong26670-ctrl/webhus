@@ -1,3 +1,4 @@
+import { Relations, ShippingModel, Intervals } from './Models'
 import { useState, useMemo } from 'react'
 import { Play, ArrowRight, RotateCcw, CircleCheck, CircleX } from 'lucide-react'
 import { useApp } from './state'
@@ -92,6 +93,14 @@ function Feedback({ result, problem }) {
           </small>
         </div>
       ))}
+      {id === 'list' &&
+        result.results?.some((r) => r.actual.startsWith('ArrayIndexOutOfBoundsException')) && (
+          <p>
+            {t(
+              'ArrayIndexOutOfBoundsException là lớp con của IndexOutOfBoundsException. Danh sách rỗng không có phần tử tại chỉ số 0.¦ArrayIndexOutOfBoundsException is a subtype of IndexOutOfBoundsException. An empty list has no element at index 0.',
+            )}
+          </p>
+        )}
       {result.tests?.map((test, i) => (
         <div key={i}>
           <strong className="inline">
@@ -158,42 +167,8 @@ function CodeLab({ report }) {
   }
   return (
     <section>
-      {sql[id] && (
-        <>
-          <div className="diagram">customers.id (PK)　1 ─── N　orders.customer_id (FK)</div>
-          <div className="two">
-            <div>
-              <b>customers</b>
-              <Tables
-                columns={['id', 'name']}
-                rows={[
-                  [1, 'An'],
-                  [2, 'Bình'],
-                  [3, 'Chi'],
-                ]}
-              />
-            </div>
-            <div>
-              <b>orders</b>
-              <Tables
-                columns={['id', 'customer_id']}
-                rows={[
-                  [11, 1],
-                  [12, 1],
-                  [13, 2],
-                ]}
-              />
-            </div>
-          </div>
-        </>
-      )}
-      {id === 'ship' && (
-        <div className="diagram">
-          Checkout → Shipping · fee(km)
-          <br />
-          Standard ↗　　↖ Express
-        </div>
-      )}
+      {sql[id] && <Relations />}
+      {id === 'ship' && <ShippingModel />}
       {problem.given && <pre>{problem.given}</pre>}
       <p>
         <b>{t(problem.task)}</b>
@@ -211,7 +186,8 @@ function CodeLab({ report }) {
               />
               {result?.tests && (
                 <small>
-                  {t('Đáp án¦Answer')} · {k === 'INNER' ? 3 : 4}
+                  {data.drafts[k] && <Check ok={Number(data.drafts[k]) === (k === 'INNER' ? 3 : 4)} />}
+                  {t('Đáp án¦Answer')} · {k === 'INNER' ? '2 + 1 + 0 = 3' : '2 + 1 + 1 = 4'}
                 </small>
               )}
             </label>
@@ -384,6 +360,8 @@ function Stats({ report }) {
   const n = Number(data.drafts.n || 25)
   const ci = id === 'ci'
   const sim = useMemo(() => {
+    if (!ci) return null
+    const means = []
     const bins = Array(24).fill(0)
     let hits = 0,
       first = []
@@ -395,11 +373,12 @@ function Stats({ report }) {
       )
       if (!i) first = sample
       const mean = sample.reduce((s, x) => s + x, 0) / n
+      if (i < 20) means.push(mean)
       if (Math.abs(mean - 30) <= margin) hits++
       bins[Math.max(0, Math.min(23, Math.floor(mean - 18)))]++
     }
-    return { bins, hits, margin, first }
-  }, [n, seed])
+    return { bins, hits, margin, first, means }
+  }, [ci, n, seed])
   const [input, setInput] = useState('')
   const [result, mark] = useState(null)
   const expected = ci ? sim.margin : 60
@@ -434,7 +413,11 @@ function Stats({ report }) {
             aria-label={t('Phân phối trung bình mẫu¦Distribution of sample means')}
           >
             {sim.bins.map((v, i) => (
-              <i key={i} style={{ height: (v / 220) * 100 + '%' }} title={18 + i + ' min · ' + v} />
+              <i
+                key={i}
+                style={{ height: (v / Math.max(220, ...sim.bins)) * 100 + '%' }}
+                title={18 + i + ' min · ' + v}
+              />
             ))}
           </div>
           <div className="between">
@@ -449,6 +432,7 @@ function Stats({ report }) {
             <RotateCcw size={16} />
             {t('Lấy mẫu lại¦Resample')}
           </button>
+          <Intervals means={sim.means} margin={sim.margin} />
           <details>
             <summary>{t('Xem mẫu đầu (phút)¦First sample (minutes)')}</summary>
             {sim.first.map((v) => v.toFixed(1)).join(', ')}

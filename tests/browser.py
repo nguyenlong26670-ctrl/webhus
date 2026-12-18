@@ -40,6 +40,10 @@ def check(page, width):
     btn("Nộp bài").click()
     expect(page.locator(".quiz .warning")).to_be_visible()
     assert not state()["history"][0]["ok"]
+    page.locator(".entity button").last.click()
+    expect(page.locator(".matched")).to_contain_text("Chi → NULL")
+    btn("Chạy thử").click()
+    expect(page.locator(".lesson .warning").last).to_contain_text("Kiểm tra lại cách thực hiện")
     page.locator("textarea").fill("SELECT c.name, o.id FROM customers c LEFT JOIN orders o ON c.id = o.customer_id")
     page.locator(".language select").select_option("en")
     expect(page.locator("textarea")).to_have_value("SELECT c.name, o.id FROM customers c LEFT JOIN orders o ON c.id = o.customer_id")
@@ -72,6 +76,9 @@ def check(page, width):
     expect(page.get_by_text("Result · 5")).to_be_visible()
     for lesson in ["group", "list", "map", "ship", "encap", "binary", "stack"]:
         visit("lesson/" + lesson + "/lab")
+        if lesson == "ship":
+            page.locator(".policies button").last.click()
+            expect(page.locator(".matched")).to_contain_text("Express.fee(4) = 32")
         if lesson == "list":
             btn("Run code").click()
             expect(page.locator(".case").first).to_contain_text("IndexOutOfBoundsException")
@@ -81,10 +88,15 @@ def check(page, width):
         expect(page.get_by_text("All cases passed")).to_be_visible(timeout=15000)
     for lesson, answer, interp in [("ci", "3.92", "coverage"), ("cond", "60", "base")]:
         visit("lesson/" + lesson + "/lab")
+        if lesson == "ci":
+            page.get_by_text("Inspect the first 20 confidence intervals").click()
+            expect(page.locator(".intervals button")).to_have_count(20)
+            page.locator(".intervals button").nth(1).click()
+            expect(page.locator(".matched")).to_contain_text("Sample 2")
         page.locator('input[inputmode="decimal"]').fill(answer)
         page.locator(".lesson select").select_option(interp)
         btn("Check answer").click()
-        expect(page.get_by_role("status")).to_contain_text("Correct!")
+        expect(page.locator("p[role=status]")).to_contain_text("Correct!")
     assert len(state()["labs"]) == 10
     visit("exam")
     btn("A+ calculator").click()
