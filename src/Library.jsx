@@ -9,6 +9,8 @@ import {
   ArrowUpRight,
   List,
 } from 'lucide-react'
+import { cards } from './recall'
+import { RecallBox } from './Recall'
 import { useApp } from './state'
 import { subjects, subject, topics, matches } from './catalog'
 import { lessons, lessonsFor, lessonIds } from './lessons'
@@ -25,12 +27,13 @@ function Topic({ topic, active }) {
         <span className="number">{topic.number}</span>
         <strong>{t(topic.title)}</strong>
         <small className={l ? 'green' : ''}>
-          {l ? t('Có bài học¦Available') : t('Đang biên soạn¦Planned')}
+          {l ? t('Có bài học¦Available') : t('Thẻ ôn nhanh¦Review card')}
         </small>
         <ChevronDown size={17} />
       </summary>
       <div className="topic-details">
         <p>{t(topic.goal)}</p>
+        {!l && <RecallBox card={cards.find((c) => c.id === topic.id)} />}
         {p && (
           <p>
             {t('Kiến thức nền · ¦Prerequisite · ')}
@@ -54,7 +57,7 @@ export function Road() {
   const [term, change] = useState('')
   const [track, select] = useState(subject(id) ? id : '')
   useEffect(() => {
-    if(mode) document.getElementById(mode)?.scrollIntoView({block:'center'})
+    if (mode) document.getElementById(mode)?.scrollIntoView({ block: 'center' })
   }, [mode])
   const rows = topics.filter(
     (r) =>
@@ -125,41 +128,10 @@ export function Road() {
     </>
   )
 }
-export function Glossary() {
-  const { t } = useApp()
-  const [term, search] = useState('')
-  const [show, setShow] = useState(null)
-  const rows = lessonIds.filter((id) =>
-    matches(term, lessons[id].title, lessons[id].term, lessons[id].meaning, lessons[id].topic.title),
-  )
-  return (
-    <>
-      <Heading title="Bảng thuật ngữ¦Glossary" />
-      <SearchBox
-        value={term}
-        change={search}
-        placeholder="Tìm thuật ngữ Việt hoặc Anh¦Search in English or Vietnamese"
-      />
-      <div className="two block">
-        {rows.map((id) => (
-          <button className="panel pad term" key={id} onClick={() => setShow(id)}>
-            <strong className="between">
-              {lessons[id].term} <ArrowUpRight size={18} />
-            </strong>
-            <p>{t(lessons[id].meaning)}</p>
-          </button>
-        ))}
-      </div>
-      {!rows.length && t('Không tìm thấy thuật ngữ.¦No matching terms.')}
-      {show && <Term id={show} close={() => setShow(null)} />}
-    </>
-  )
-}
-
 export function Lesson({ practice }) {
   const { t, id, data, record, mode } = useApp()
   const [open, show] = useState(false)
-  const [toc, expand] = useState(false)
+  const [toc, expand] = useState(() => window.innerWidth > 1000)
   const l = lessons[id]
   const s = subject(l.sub)
   const read = data.read.includes(id)
@@ -171,7 +143,7 @@ export function Lesson({ practice }) {
       </a>
       <div className="reader">
         <aside className={'panel toc ' + (toc ? 'expanded' : '')}>
-          <button className="between" onClick={() => expand(!toc)}>
+          <button className="between" aria-expanded={toc} onClick={() => expand(!toc)}>
             <List size={18} />
             {t('Mục lục môn học¦Subject outline')}
             <ChevronDown size={16} />
@@ -231,6 +203,7 @@ export function Lesson({ practice }) {
                   <li key={step}>{t(step)}</li>
                 ))}
               </ol>
+              <RecallBox card={cards.find((c) => c.lesson === id)} />
               <div className="warning">
                 <b>{t('Lỗi thường gặp¦Common pitfall')}</b>
                 <p>{t(l.trap)}</p>

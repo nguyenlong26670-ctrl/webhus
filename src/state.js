@@ -18,6 +18,7 @@ const initial = {
   lang: 'vi',
   goal: 5,
   days: [],
+  review: {},
   read: [],
   labs: [],
   saved: [],

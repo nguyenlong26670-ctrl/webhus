@@ -61,3 +61,22 @@ Các trang HTML chính của PostgreSQL, dev.java, Oracle API, Princeton, Penn S
 - Xem cách sai số chuẩn phụ thuộc vào n. [OpenStax · Introductory Statistics 2e §7.1](https://github.com/openstax/osbooks-introductory-statistics-bundle/blob/main/modules/m46994/index.cnxml)
 
 Các mục bổ sung đã đọc gồm ràng buộc khóa chính, khóa ngoại trong [PostgreSQL DDL](https://github.com/postgres/postgres/blob/REL_17_STABLE/doc/src/sgml/ddl.sgml#L941) và quy ước vị trí chèn trong [OpenJDK Arrays](https://github.com/openjdk/jdk21u/blob/master/src/java.base/share/classes/java/util/Arrays.java#L1651).
+
+## Đọc bổ sung cho thẻ tự ôn
+
+Các thẻ là câu hỏi ngắn tự biên soạn theo lộ trình tham khảo. Đã đối chiếu thêm các mục sau trong bản nguồn tiếng Anh cùng ngày. Các chủ đề chỉ có thẻ vẫn chờ biên soạn bài đầy đủ và xác minh với trường.
+
+- [PostgreSQL 17 · Index và chi phí ghi](https://github.com/postgres/postgres/blob/REL_17_STABLE/doc/src/sgml/indices.sgml)
+- [PostgreSQL 17 · Giao dịch và tính nguyên tử](https://github.com/postgres/postgres/blob/REL_17_STABLE/doc/src/sgml/advanced.sgml)
+- [OpenJDK 21 · LinkedList và liên kết nút](https://github.com/openjdk/jdk21u/blob/master/src/java.base/share/classes/java/util/LinkedList.java)
+- [OpenJDK 21 · String.equals và length](https://github.com/openjdk/jdk21u/blob/master/src/java.base/share/classes/java/lang/String.java)
+- [OpenJDK 21 · Throwable và stack trace](https://github.com/openjdk/jdk21u/blob/master/src/java.base/share/classes/java/lang/Throwable.java)
+- [Princeton · BFS và số cạnh](https://github.com/kevin-wayne/algs4/blob/master/src/main/java/edu/princeton/cs/algs4/BreadthFirstPaths.java)
+- [Princeton · Duyệt sâu DFS](https://github.com/kevin-wayne/algs4/blob/master/src/main/java/edu/princeton/cs/algs4/DepthFirstPaths.java)
+- [Princeton · BST và thứ tự khóa](https://github.com/kevin-wayne/algs4/blob/master/src/main/java/edu/princeton/cs/algs4/BST.java)
+- [Princeton · Tính ổn định của Merge sort](https://github.com/kevin-wayne/algs4/blob/master/src/main/java/edu/princeton/cs/algs4/Merge.java)
+- [OpenStax Statistics 2e · Kỳ vọng](https://github.com/openstax/osbooks-introductory-statistics-bundle/blob/main/modules/m46959/index.cnxml)
+- [OpenStax Statistics 2e · Chuẩn hóa z](https://github.com/openstax/osbooks-introductory-statistics-bundle/blob/main/modules/m46980/index.cnxml)
+- [OpenStax Statistics 2e · p-value](https://github.com/openstax/osbooks-introductory-statistics-bundle/blob/main/modules/m47044/index.cnxml)
+- [OpenStax Statistics 2e · Quyết định kiểm định](https://github.com/openstax/osbooks-introductory-statistics-bundle/blob/main/modules/m47019/index.cnxml)
+- [OpenStax Statistics 2e · Bảng chéo](https://github.com/openstax/osbooks-introductory-statistics-bundle/blob/main/modules/m46935/index.cnxml)

@@ -763,10 +763,10 @@ dialog::backdrop {
   padding: 5px 9px;
   font-weight: 600;
   margin-bottom: 8px;
-  cursor: default;
+  cursor: pointer;
 }
-.toc button svg:last-child {
-  visibility: hidden;
+.toc:not(.expanded) nav {
+  display: none;
 }
 .toc a {
   display: flex;
@@ -1450,4 +1450,27 @@ input[type='range'] {
   * {
     transition: none !important;
   }
+}
+
+.recall {
+  padding: 20px;
+  margin: 16px 0;
+  background: #f3f6fb;
+  border-radius: 14px;
+}
+.recall h3 {
+  margin: 0 0 12px;
+  line-height: 1.6;
+}
+.recall small {
+  margin-bottom: 12px;
+}
+.recall .actions {
+  margin: 16px 0 0;
+}
+.term small {
+  margin-bottom: 6px;
+}
+.topic {
+  scroll-margin-top: 20px;
 }

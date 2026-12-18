@@ -1,3 +1,4 @@
+import { dueCards } from './recall'
 import { useState } from 'react'
 import {
   ArrowRight,
@@ -68,7 +69,7 @@ function WeeklyGoal() {
         <Modal title={t('Mục tiêu tuần¦Weekly goal')} close={() => edit(false)}>
           <p>
             {t(
-              'Một ngày được tính khi bạn đánh dấu đã đọc bài hoặc nộp bài tập. Tuần bắt đầu từ thứ Hai.¦Mark a lesson as read or submit practice to count a study day. Weeks start on Monday.',
+              'Một ngày được tính khi bạn đánh dấu đã đọc, ôn thẻ hoặc nộp bài tập. Tuần bắt đầu từ thứ Hai.¦Mark a lesson as read, review a card or submit practice to count a study day. Weeks start on Monday.',
             )}
           </p>
           <label>
@@ -121,6 +122,7 @@ function SubjectCard({ s }) {
 
 export default function Home() {
   const { t, data, wrong } = useApp()
+  const due = dueCards(data.review)
   const l = lessons[data.last]
   const s = subject(l.sub)
   const Icon = { db: Database, dsa: Braces, java: Coffee, oop: Layers3, stat: ChartPie }[s.id]
@@ -197,6 +199,11 @@ export default function Home() {
             <RotateCcw />
             {t('Cần ôn tập¦To review')}
           </h2>
+          {due.length > 0 && (
+            <a className="link block" href="#/glossary/due">
+              {t('Thẻ đến hạn¦Cards due')} · {due.length} <ArrowRight size={16} />
+            </a>
+          )}
           {wrong.length ? (
             <>
               {[...new Set(wrong.map((a) => a.lesson))].slice(0, 3).map((id) => (

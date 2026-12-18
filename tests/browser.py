@@ -113,6 +113,18 @@ def check(page, width):
     page.locator(".term").first.click()
     expect(page.locator("dialog")).to_be_visible()
     page.keyboard.press("Escape")
+    page.locator('input[type=search]').fill("")
+    expect(page.locator(".term")).to_have_count(42)
+    btn("Quick review · 10 cards").click()
+    btn("Reveal answer").click()
+    btn("Again in 10 min").click()
+    page.clock.fast_forward(601000)
+    visit("home")
+    page.locator('a[href="#/glossary/due"]').click()
+    btn("Reveal answer").click()
+    btn("Got it · +1 day(s)").click()
+    expect(page.get_by_role("status")).to_be_visible()
+    assert state()["review"]["db1"]["stage"] == 0
     assert not errors, errors
     print("PASS", width, "px: overview, roadmap, wrong retry, 10 labs, grades, exam and glossary")
 
